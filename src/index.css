@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Soft Pastel Palette (Lavender, Baby Pink, Soft Blue) */
+    --background: 260 40% 98%;
+    --foreground: 240 12% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 12% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 12% 15%;
+
+    /* Soft Blue / Purple / Pink hues */
+    --primary: 262 80% 75%; /* Soft Lavender */
+    --primary-foreground: 260 20% 15%;
+
+    --secondary: 330 85% 85%; /* Baby Pink */
+    --secondary-foreground: 330 30% 20%;
+
+    --accent: 200 90% 85%; /* Soft Blue */
+    --accent-foreground: 200 40% 20%;
+
+    --muted: 260 20% 95%;
+    --muted-foreground: 240 8% 45%;
+
+    --destructive: 0 85% 85%;
+    --destructive-foreground: 0 40% 20%;
+
+    --border: 260 30% 90%;
+    --input: 260 30% 94%;
+    --ring: 262 80% 75%;
+
+    --radius: 28px; /* 24px - 30px as requested */
+
+    /* Layered Soft Shadows */
+    --shadow-layered: 0 10px 30px -10px rgba(167, 139, 250, 0.15), 0 1px 3px rgba(0, 0, 0, 0.02);
+    --shadow-glow: 0 0 25px rgba(167, 139, 250, 0.25);
+
+    /* Pastel Gradients */
+    --gradient-lavender: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+    --gradient-pink: linear-gradient(135deg, #fce7f3 0%, #fae8ff 100%);
+    --gradient-blue: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 100%);
+    
+    /* Default Mood Gradient - soft, calming */
+    --gradient-mood: linear-gradient(135deg, #ede9fe 0%, #fce7f3 50%, #e0f2fe 100%);
+  }
+
+  .dark {
+    /* Dark Mode Versions */
+    --background: 240 25% 10%;
+    --foreground: 240 10% 95%;
+
+    --card: 240 20% 14%;
+    --card-foreground: 240 10% 95%;
+
+    --popover: 240 20% 14%;
+    --popover-foreground: 240 10% 95%;
+
+    --primary: 262 70% 65%;
+    --primary-foreground: 240 10% 95%;
+
+    --secondary: 330 65% 65%;
+    --secondary-foreground: 240 10% 95%;
+
+    --accent: 200 70% 65%;
+    --accent-foreground: 240 10% 95%;
+
+    --muted: 240 15% 18%;
+    --muted-foreground: 240 8% 65%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 240 10% 95%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 18%;
+    --ring: 262 70% 65%;
+
+    /* Dark Mode Gradients */
+    --gradient-lavender: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
+    --gradient-pink: linear-gradient(135deg, #4c0519 0%, #4a044e 100%);
+    --gradient-blue: linear-gradient(135deg, #0c4a6e 0%, #1e1b4b 100%);
+    --gradient-mood: linear-gradient(135deg, #1f1b3d 0%, #301633 50%, #11283d 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
+  }
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-layered);
+}
+
+.dark .glass-card {
+  background: rgba(20, 20, 25, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Smooth motion keyframes & animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+
+@keyframes pulse-aura {
+  0%, 100% { box-shadow: 0 0 15px rgba(167, 139, 250, 0.2); }
+  50% { box-shadow: 0 0 35px rgba(167, 139, 250, 0.5); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-wave-hand {
+  animation: wave 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-pulse-glow {
+  animation: pulse-aura 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Custom Webkit scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.3);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.5);
+}

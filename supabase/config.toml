@@ -1,0 +1,10 @@
+project_id = "wzynngxlkzfejpucmtim"
+
+[functions.make-emergency-call]
+verify_jwt = false
+
+[functions.chat-ai]
+verify_jwt = false
+
+[functions.detect-emergency]
+verify_jwt = false
